@@ -1,0 +1,424 @@
+<!doctype html>
+<!--
+  【著作權聲明】
+  宗龍的台語課 網站介紹影片 — 以自動播放的轉場動畫依序介紹「宗龍的台語課」Google 協作平台的 16 項功能，並收錄 3 支網站紹介影片
+  Copyright © 2026 詹宗龍（臺中明道中學）. All rights reserved.
+  本網頁之程式碼、版面與教案設計著作權屬詹宗龍所有，僅供非營利之教育教學使用。
+  未經著作權人書面授權，不得重製、改作、散布或修改本網頁之全部或一部分。
+  網站內連結之外部服務（教育部、意傳、YouTube 等），其著作權屬原權利人。
+-->
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="詹宗龍（臺中明道中學）">
+<meta name="copyright" content="© 2026 詹宗龍（臺中明道中學）。保留一切權利。">
+<title>網站介紹影片-宗龍的台語課</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#111111; --yellow:#FFD400; --white:#FFFFFF;
+    --gray:#2A2A2A; --light:#F5F5F5; --muted:#A8A8A8;
+    --ease:cubic-bezier(.2,.8,.2,1);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  html,body{margin:0}
+  body{
+    background:var(--black); color:var(--white);
+    font-family:"Noto Sans TC","Microsoft JhengHei","PingFang TC",system-ui,sans-serif;
+    line-height:1.5;
+  }
+  a{color:inherit}
+
+  /* ── 頂部列 ── */
+  .top{display:flex;align-items:center;gap:16px;justify-content:space-between;
+    max-width:1280px;margin:0 auto;padding:14px 16px}
+  .brand{font-weight:900;font-size:1.15rem;letter-spacing:.04em;text-decoration:none}
+  .top nav{display:flex;gap:6px;flex-wrap:wrap}
+  .top nav a{text-decoration:none;font-size:.9rem;font-weight:700;padding:6px 12px;border-radius:999px;border:2px solid var(--gray)}
+  .top nav a:hover,.top nav a:focus-visible{border-color:var(--yellow);color:var(--yellow);outline:none}
+
+  /* ── 舞台（16:9，所有尺寸以 cqw 等比縮放） ── */
+  .player{max-width:1280px;margin:0 auto;padding:16px 16px 0}
+  .stage{position:relative;aspect-ratio:16/9;container-type:inline-size;overflow:hidden;
+    background:var(--black);border-radius:14px;box-shadow:0 0 0 2px var(--gray),0 30px 80px rgba(0,0,0,.6);
+    cursor:pointer;user-select:none}
+  .scene{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+  .scene.active{visibility:visible}
+  .scene.y{background:var(--yellow);color:var(--black)}
+  .scene.k{background:var(--black);color:var(--white)}
+  .scene.w{background:var(--white);color:var(--black)}
+
+  /* 背景網格與飄移大字 */
+  .grid{position:absolute;inset:0;opacity:.07;
+    background-image:linear-gradient(currentColor 1px,transparent 1px),linear-gradient(90deg,currentColor 1px,transparent 1px);
+    background-size:5cqw 5cqw}
+  .ghost{position:absolute;left:0;bottom:-3cqw;white-space:nowrap;font-weight:900;font-size:16cqw;line-height:1;
+    opacity:.06;pointer-events:none}
+  .scene.active .ghost{animation:drift 9s linear both}
+  @keyframes drift{from{transform:translateX(4%)}to{transform:translateX(-22%)}}
+
+  /* 進場動畫：.a 元素 + --d 延遲 */
+  .scene.active .a{animation:rise .8s var(--ease) both;animation-delay:var(--d,0s)}
+  .scene.active .a.pop{animation-name:pop}
+  .scene.active .a.left{animation-name:fromLeft}
+  .scene.active .a.mask{animation-name:maskIn;animation-duration:1s}
+  .scene.active .a.bar{animation-name:barGrow}
+  @keyframes rise{from{opacity:0;transform:translateY(2.4cqw)}to{opacity:1;transform:none}}
+  @keyframes pop{0%{opacity:0;transform:scale(.4) rotate(-12deg)}70%{opacity:1;transform:scale(1.08) rotate(3deg)}100%{transform:none}}
+  @keyframes fromLeft{from{opacity:0;transform:translateX(-6cqw)}to{opacity:1;transform:none}}
+  @keyframes maskIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+  @keyframes barGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* ── 片頭 ── */
+  .intro .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .intro .kicker{font-size:1.7cqw;font-weight:700;letter-spacing:.5em;color:var(--yellow)}
+  .intro h1{margin:1.2cqw 0 0;font-size:9.5cqw;font-weight:900;line-height:1.05;letter-spacing:.04em;display:flex}
+  .intro h1 span{display:inline-block}
+  .scene.active.intro h1 span{animation:drop .9s var(--ease) both;animation-delay:calc(.25s + var(--i) * .09s)}
+  @keyframes drop{from{opacity:0;transform:translateY(-60%) rotate(-8deg)}to{opacity:1;transform:none}}
+  .intro .rule{width:34cqw;height:.5cqw;background:var(--yellow);margin:2.2cqw 0;transform-origin:left}
+  .intro .sub{font-size:2.6cqw;font-weight:700}
+  .intro .sub em{font-style:normal;background:var(--yellow);color:var(--black);padding:0 .3em;border-radius:.3em}
+  .intro .by{margin-top:1.4cqw;font-size:1.5cqw;color:var(--muted)}
+  .ring{position:absolute;border:.35cqw solid var(--yellow);border-radius:50%;opacity:.0}
+  .scene.active .ring{animation:ring 3.4s var(--ease) both}
+  @keyframes ring{0%{opacity:.9;transform:scale(.2)}100%{opacity:0;transform:scale(1.6)}}
+
+  /* ── 功能場景 ── */
+  .feat .num{position:absolute;top:50%;translate:0 -50%;font-weight:900;font-size:30cqw;line-height:.8;letter-spacing:-.04em;
+    color:transparent;-webkit-text-stroke:.35cqw var(--black);opacity:.9}
+  .feat.k .num{-webkit-text-stroke-color:var(--yellow)}
+  .feat .body{position:absolute;top:50%;translate:0 -50%;width:52cqw}
+  .feat.L .num{left:4cqw} .feat.L .body{right:5cqw}
+  .feat.R .num{right:4cqw} .feat.R .body{left:6cqw}
+  .feat .meta{display:flex;align-items:center;gap:1.2cqw;margin-bottom:1.4cqw}
+  .feat .cat{font-size:1.35cqw;font-weight:900;letter-spacing:.2em;padding:.35cqw 1.1cqw;border-radius:99cqw;border:.2cqw solid currentColor}
+  .feat .icon{width:7.6cqw;height:7.6cqw;border-radius:1.6cqw;display:grid;place-items:center;font-size:4.4cqw;
+    background:var(--yellow);box-shadow:.6cqw .6cqw 0 currentColor}
+  .feat.y .icon{background:var(--black)}
+  .feat .icon{color:var(--black)}
+  .feat.y .icon{color:var(--yellow)}
+  .feat h2{margin:0;font-size:6.4cqw;font-weight:900;line-height:1.1;letter-spacing:.02em}
+  .feat .uline{height:.6cqw;width:12cqw;background:var(--yellow);margin:1.4cqw 0 1.6cqw;transform-origin:left}
+  .feat.y .uline{background:var(--black)}
+  .feat p{margin:0 0 2.2cqw;font-size:2.35cqw;font-weight:700;line-height:1.45}
+  .chips{display:flex;flex-wrap:wrap;gap:.9cqw}
+  .chip{font-size:1.55cqw;font-weight:700;padding:.55cqw 1.3cqw;border-radius:.8cqw;background:var(--white);color:var(--black)}
+  .feat.k .chip{background:var(--gray);color:var(--white);border-left:.45cqw solid var(--yellow)}
+  .feat.y .chip{background:var(--black);color:var(--white)}
+  .feat.w .chip{background:var(--light);border-left:.45cqw solid var(--yellow)}
+  .feat .stat{display:inline-block;margin-left:1cqw;font-size:1.6cqw;font-weight:900;padding:.2cqw .9cqw;border-radius:.6cqw;
+    background:var(--yellow);color:var(--black);vertical-align:middle}
+  .feat.y .stat{background:var(--black);color:var(--yellow)}
+  .foot{position:absolute;left:4cqw;right:4cqw;bottom:3cqw;display:flex;justify-content:space-between;font-size:1.3cqw;font-weight:700;opacity:.65}
+  .scene .progress16{display:flex;gap:.4cqw}
+  .progress16 i{width:1.3cqw;height:.45cqw;border-radius:1cqw;background:currentColor;opacity:.25}
+  .progress16 i.on{opacity:1}
+
+  /* ── 總覽 ── */
+  .overview h2{position:absolute;top:5cqw;left:0;right:0;text-align:center;margin:0;font-size:4.2cqw;font-weight:900}
+  .overview h2 em{font-style:normal;color:var(--yellow)}
+  .tiles{position:absolute;left:6cqw;right:6cqw;top:13cqw;bottom:6cqw;display:grid;grid-template-columns:repeat(4,1fr);gap:1.2cqw}
+  .tile{border-radius:1.2cqw;background:var(--gray);display:flex;align-items:center;gap:1cqw;padding:0 1.4cqw;
+    font-size:1.75cqw;font-weight:900;border-left:.5cqw solid var(--yellow)}
+  .tile b{font-size:2.6cqw}
+  .tile small{display:block;font-size:1.1cqw;color:var(--yellow);font-weight:700}
+  .scene.active .tile{animation:tileIn .6s var(--ease) both;animation-delay:calc(.3s + var(--i) * .07s)}
+  @keyframes tileIn{from{opacity:0;transform:perspective(60cqw) rotateX(-80deg) translateY(2cqw)}to{opacity:1;transform:none}}
+
+  /* ── 片尾 ── */
+  .outro .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+  .outro h2{margin:0;font-size:7.2cqw;font-weight:900;line-height:1.1}
+  .outro .url{margin-top:2cqw;font-size:2cqw;font-weight:900;background:var(--black);color:var(--yellow);padding:.8cqw 2cqw;border-radius:1cqw}
+  .outro .next{margin-top:2.6cqw;font-size:2cqw;font-weight:700}
+  .scene.active .bounce{animation:rise .8s var(--ease) both,bob 1.4s 1.6s ease-in-out infinite;animation-delay:1.2s,2s}
+  @keyframes bob{50%{transform:translateY(.8cqw)}}
+
+  /* ── 轉場遮罩 ── */
+  .tx{position:absolute;inset:0;pointer-events:none;z-index:5;display:flex}
+  .tx i{flex:1;background:var(--yellow);transform:translateY(101%)}
+  .tx i:nth-child(even){background:var(--black)}
+  .tx.rows{flex-direction:column}
+  .tx.diag{inset:-40%;transform:rotate(-24deg);flex-direction:column}   /* 斜紋要用橫條，位移量才等於整條寬度 */
+  .tx::after{content:"";position:absolute;inset:0;background:var(--yellow);clip-path:circle(0% at 50% 50%)}
+  .tx.run.cols i{animation:txUp .8s cubic-bezier(.7,0,.3,1) both;animation-delay:calc(var(--i) * 25ms)}
+  .tx.run.rows i,.tx.run.diag i{transform:translateX(-101%);animation:txRight .8s cubic-bezier(.7,0,.3,1) both;animation-delay:calc(var(--i) * 25ms)}
+  .tx.run.blinds i{transform:scaleX(0);animation:txBlind .8s cubic-bezier(.7,0,.3,1) both;animation-delay:calc(var(--i) * 25ms)}
+  .tx.run.iris i{display:none}
+  .tx.run.iris::after{animation:txIris .98s cubic-bezier(.7,0,.3,1) both}
+  @keyframes txUp{0%{transform:translateY(101%)}38%,62%{transform:translateY(0)}100%{transform:translateY(-101%)}}
+  @keyframes txRight{0%{transform:translateX(-101%)}38%,62%{transform:translateX(0)}100%{transform:translateX(101%)}}
+  @keyframes txBlind{0%{transform:scaleX(0);transform-origin:left}38%{transform:scaleX(1.02);transform-origin:left}
+    62%{transform:scaleX(1.02);transform-origin:right}100%{transform:scaleX(0);transform-origin:right}}
+  @keyframes txIris{0%{clip-path:circle(0% at 50% 50%)}45%,55%{clip-path:circle(80% at 50% 50%)}100%{clip-path:circle(0% at 100% 100%)}}
+
+  /* 中央播放提示 */
+  .bigplay{position:absolute;inset:0;z-index:6;display:grid;place-items:center;background:rgba(17,17,17,.45);transition:opacity .3s}
+  .bigplay span{width:11cqw;height:11cqw;border-radius:50%;background:var(--yellow);display:grid;place-items:center;
+    box-shadow:0 0 0 1.2cqw rgba(255,212,0,.25)}
+  .bigplay span::before{content:"";margin-left:1.2cqw;border-left:4cqw solid var(--black);border-top:2.4cqw solid transparent;border-bottom:2.4cqw solid transparent}
+  .stage.playing .bigplay{opacity:0;pointer-events:none}
+
+  /* ── 控制列 ── */
+  .ctrl{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+  .ctrl button{border:0;border-radius:8px;background:var(--gray);color:var(--white);font:inherit;font-weight:700;
+    min-width:44px;height:40px;padding:0 12px;cursor:pointer}
+  .ctrl button:hover,.ctrl button:focus-visible{background:var(--yellow);color:var(--black);outline:none}
+  .ctrl #play{background:var(--yellow);color:var(--black);min-width:84px}
+  .track{flex:1 1 260px;position:relative;height:40px;display:flex;align-items:center;cursor:pointer}
+  .track .rail{position:absolute;left:0;right:0;height:6px;border-radius:3px;background:var(--gray)}
+  .track .fill{position:absolute;left:0;height:6px;border-radius:3px;background:var(--yellow);width:0}
+  .track .mark{position:absolute;width:3px;height:14px;background:var(--black);translate:-1px 0}
+  .ctrl .label{font-size:.9rem;font-weight:700;color:var(--muted);min-width:9em;text-align:right}
+
+  /* ── 下方區塊 ── */
+  section{max-width:1280px;margin:0 auto;padding:56px 16px 48px}
+  section h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+  section h2::before{content:"";width:10px;height:1.1em;background:var(--yellow);border-radius:3px}
+  section .lead{color:var(--muted);margin:0 0 22px}
+  .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .video{background:var(--gray);border-radius:12px;overflow:hidden}
+  .video .frame{aspect-ratio:16/9;background:#000}
+  .video iframe{width:100%;height:100%;border:0;display:block}
+  .yt{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:#000;cursor:pointer}
+  .yt img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .2s,transform .4s var(--ease)}
+  .yt:hover img,.yt:focus-visible img{opacity:1;transform:scale(1.04)}
+  .yt:focus-visible{outline:3px solid var(--yellow);outline-offset:-3px}
+  .ytplay{position:absolute;left:50%;top:50%;translate:-50% -50%;width:72px;height:72px;border-radius:50%;background:var(--yellow);
+    box-shadow:0 0 0 8px rgba(255,212,0,.25);transition:transform .2s}
+  .ytplay::before{content:"";position:absolute;left:29px;top:22px;border-left:22px solid var(--black);border-top:14px solid transparent;border-bottom:14px solid transparent}
+  .yt:hover .ytplay{transform:scale(1.1)}
+  .video h3{margin:0;padding:12px 14px;font-size:1.05rem;display:flex;gap:8px;align-items:center}
+  .video h3 span{background:var(--yellow);color:var(--black);font-size:.8rem;padding:2px 8px;border-radius:5px}
+  .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .card{background:var(--white);color:var(--black);border-radius:12px;padding:14px 14px 12px;display:flex;flex-direction:column;gap:6px;
+    border-top:6px solid var(--yellow);transition:transform .2s var(--ease)}
+  .card:hover{transform:translateY(-4px)}
+  .card .h{display:flex;align-items:center;gap:8px;font-weight:900;font-size:1.05rem}
+  .card .h b{background:var(--black);color:var(--yellow);border-radius:6px;min-width:2em;text-align:center;font-size:.85rem;padding:2px 4px}
+  .card p{margin:0;font-size:.88rem;color:#444;flex:1}
+  .card .act{display:flex;gap:8px}
+  .card .act button,.card .act a{flex:1;font:inherit;font-size:.82rem;font-weight:700;border-radius:7px;padding:6px 8px;cursor:pointer;text-align:center;text-decoration:none}
+  .card .act button{border:2px solid var(--black);background:var(--white)}
+  .card .act a{background:var(--black);color:var(--white);border:2px solid var(--black)}
+  .card .act button:hover,.card .act a:hover{background:var(--yellow);color:var(--black);border-color:var(--yellow)}
+  footer{max-width:1280px;margin:40px auto 0;padding:24px 16px 40px;color:var(--muted);font-size:.85rem;border-top:1px solid var(--gray)}
+
+  @media (max-width:900px){.videos{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+  @media (max-width:520px){.cards{grid-template-columns:1fr}.top{flex-direction:column;align-items:flex-start}.ctrl .label{display:none}}
+  @media (prefers-reduced-motion:reduce){
+    .scene.active *,.tx.run i,.tx.run::after{animation-duration:.01s!important;animation-delay:0s!important}
+  }
+</style>
+</head>
+<body>
+
+
+<div class="player" id="player">
+  <div class="stage" id="stage" aria-label="網站介紹動畫，按空白鍵播放或暫停，左右鍵切換段落" tabindex="0">
+    <div id="scenes"></div>
+    <div class="tx" id="tx" aria-hidden="true"></div>
+    <div class="bigplay" aria-hidden="true"><span></span></div>
+  </div>
+  <div class="ctrl">
+    <button id="prev" aria-label="上一段">◀◀</button>
+    <button id="play" aria-label="播放">▶ 播放</button>
+    <button id="next" aria-label="下一段">▶▶</button>
+    <div class="track" id="track" role="slider" aria-label="播放進度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+      <div class="rail"></div><div class="fill" id="fill"></div>
+    </div>
+    <span class="label" id="label"></span>
+    <button id="replay" aria-label="從頭播放">↺ 重播</button>
+  </div>
+</div>
+
+<section id="videos">
+  <h2>網站紹介影片</h2>
+  <p class="lead">三支影片，分別用華語、台語，以及師生的角度，帶你認識「宗龍的台語課」。</p>
+  <div class="videos">
+    <div class="video"><div class="frame"><button class="yt" data-id="lRKkWrjssoQ" aria-label="播放：宗龍的台語課（華語介紹）"><img src="https://i.ytimg.com/vi/lRKkWrjssoQ/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay"></span></button></div><h3><span>華語</span>宗龍的台語課（華語介紹）</h3></div>
+    <div class="video"><div class="frame"><button class="yt" data-id="mE_xaBoZIlU" aria-label="播放：宗龍的台語課（台語紹介）"><img src="https://i.ytimg.com/vi/mE_xaBoZIlU/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay"></span></button></div><h3><span>台語</span>宗龍的台語課（台語紹介）</h3></div>
+    <div class="video"><div class="frame"><button class="yt" data-id="8m94O-hLhPw" aria-label="播放：宗龍的台語課（師生升級之路）"><img src="https://i.ytimg.com/vi/8m94O-hLhPw/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay"></span></button></div><h3><span>師生</span>宗龍的台語課（師生升級之路）</h3></div>
+  </div>
+</section>
+
+
+<script>
+const SITE = 'https://sites.google.com/ms.mingdao.edu.tw/tsiam/';
+const S = p => /^https?:/.test(p) ? p : SITE + encodeURI(p);
+const V4 = ['真平 國中第1冊', '全華 國中第3冊', '育達 高中全1冊', '康軒 國中第2冊'];
+
+const FEATURES = [
+  {i: '🗣️', t: '華台語翻譯語音', cat: '翻譯', u: '華台翻譯', d: '輸入華語，馬上轉成台語漢字與羅馬字，還能直接聽台語發音。', c: ['華台轉換工具', '意傳媠聲']},
+  {i: '💡', t: '形音義配對', cat: '課文練習', u: '形音義', d: '字形、讀音、意思三條線連起來，課文生詞一次記牢。', c: [...V4, '📱 手機版']},
+  {i: '🎮', t: '咱來餾生份字', cat: '課文練習', u: '生份字', d: '課文生字反覆「餾」，遊戲式練習，愈練愈熟。', c: V4},
+  {i: '🧩', t: '選詞塌空', cat: '課文練習', u: '選詞塌空', d: '句子空一格，選出正確的台語詞補上，練語感也練用字。', c: V4},
+  {i: '🏗️', t: '咱來鬥句', cat: '課文練習', u: '咱來鬥句', d: '把打散的詞塊重新排好，拼出一句道地的台語。', c: V4},
+  {i: '🧠', t: '心智圖配對', cat: '課文練習', u: '心智圖', d: '把課文重點拖進心智圖，一張圖看懂整課架構。', c: ['育達 高中全1冊']},
+  {i: '💬', t: '延伸討論', cat: '課文練習', u: '延伸討論', d: '讀完課文再往下想一層，用台語表達自己的看法。', c: ['育達 高中全1冊', '每課一題']},
+  {i: '🖊️', t: '自學點讀筆', cat: '自學', u: '點讀筆', d: '點一句、聽一句，逐詞臺羅標音，還能跟讀錄音評分。', c: V4, s: '24 課'},
+  {i: '🔤', t: '羅馬字發音練習', cat: '自學', u: '發音練習', d: '從聲母、韻母到聲調，台語羅馬字一步一步拼起來。', c: ['台語羅馬字拼音系統', '拼字組合練習', '拆解羅馬字']},
+  {i: '🚀', t: '進階練習', cat: '自學', u: '進階練習', d: '口說、閱讀、拼寫分項加強，認證準備一次到位。', c: ['口說・俗諺語', '口說・教育部新增詞條', '閱讀・認證 B 卷', '拼寫・C1 詞庫', '台語輸入法下載']},
+  {i: '🧰', t: '課程工具', cat: '課堂經營', u: '課程工具', d: '分組、計分、抽籤一應俱全，讓課堂像一場比賽。', c: ['⚾ 大聯盟選秀', '👥 分組機制', '🐚 海螺計分', '🎰 樂透抽獎', '👔 職位抽籤', '🔄 超級循環賽']},
+  {i: '📝', t: '互動答題工具', cat: '課堂經營', u: '答題工具', d: '全班手機舉牌、搶答，答題結果即時投影出來。', c: ['📝 選擇題', '🔢 排序題', '🔤 拼音題', '🔔 課程搶答']},
+  {i: '🎯', t: '主題互動教學', cat: '主題學習', u: '主題教學', d: '菜蔬、動物、節氣、外來詞……主題分易、中、難三級挑戰。', c: ['🟢 易・菜蔬 美食 十二生相', '🟡 中・動物 運動 聽外語拼台羅', '🔴 難・器官 俗唸 二十四節氣'], s: '28 個主題'},
+  {i: '⚙️', t: 'API 進階工具', cat: 'AI 工具', u: 'api進階工具', d: '結合 AI：翻譯、整理大綱、解讀台語名字、生成劇本。', c: ['🌏 智能翻譯機', '🧠 心智圖大綱生成', '💡 伊的台語號做啥', '🔮 台語劇本生成']},
+  {i: '🖥️', t: '教學電子白枋', cat: '課堂經營', u: 'https://cyril-mingdao.github.io/taigi-whiteboard/', d: '師生共用的線上白板，全班同步書寫、即時互動。', c: ['全班即時共編', '課堂投影展示']},
+  {i: '✅', t: '線頂測驗', cat: '評量', u: 'https://cyril-mingdao.github.io/taigi-quiz/', d: '練習之後線上驗收，成績自動回收給老師檢核。', c: ['形音義', '生份字', '選詞塌空', '咱來鬥句', '口說補測驗']}
+];
+
+const TX = ['cols', 'rows', 'iris', 'blinds', 'diag'];
+const esc = s => s.replace(/[&<>"]/g, m => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[m]));
+const pad = n => String(n).padStart(2, '0');
+
+// ── 組場景 ──
+const scenes = [];
+scenes.push({cls: 'k intro', dur: 5200, title: '片頭', html: `
+  <div class="grid"></div>
+  <div class="ring" style="left:30cqw;top:-6cqw;width:40cqw;height:40cqw"></div>
+  <div class="ring" style="left:58cqw;top:22cqw;width:30cqw;height:30cqw;animation-delay:.6s"></div>
+  <div class="center">
+    <div class="kicker a" style="--d:.1s">MINGDAO ・ TAIGI</div>
+    <h1>${[...'宗龍的台語課'].map((ch, k) => `<span style="--i:${k}">${ch}</span>`).join('')}</h1>
+    <div class="rule a bar" style="--d:1s"></div>
+    <div class="sub a" style="--d:1.2s"><em>16</em> 個功能，一站學好台語</div>
+    <div class="by a" style="--d:1.5s">臺中明道中學 詹宗龍老師</div>
+  </div>`});
+
+FEATURES.forEach((f, k) => {
+  const n = k + 1, theme = n % 3 === 0 ? 'y' : (n % 5 === 0 ? 'w' : 'k'), side = n % 2 ? 'L' : 'R';
+  scenes.push({cls: `feat ${theme} ${side}`, dur: 5600, title: `${pad(n)} ${f.t}`, html: `
+    <div class="grid"></div>
+    <div class="ghost">${esc(f.t)}　${esc(f.t)}　${esc(f.t)}</div>
+    <div class="num a ${side === 'L' ? 'left' : ''}" style="--d:.05s">${pad(n)}</div>
+    <div class="body">
+      <div class="meta">
+        <div class="icon a pop" style="--d:.3s">${f.i}</div>
+        <div class="cat a" style="--d:.45s">${esc(f.cat)}</div>
+      </div>
+      <h2 class="a mask" style="--d:.5s">${esc(f.t)}${f.s ? `<span class="stat">${esc(f.s)}</span>` : ''}</h2>
+      <div class="uline a bar" style="--d:.9s"></div>
+      <p class="a" style="--d:1.05s">${esc(f.d)}</p>
+      <div class="chips">${f.c.map((c, j) => `<span class="chip a" style="--d:${1.4 + j * .12}s">${esc(c)}</span>`).join('')}</div>
+    </div>
+    <div class="foot"><span>宗龍的台語課 ・ 功能 ${n} / 16</span>
+      <span class="progress16">${FEATURES.map((_, j) => `<i class="${j <= k ? 'on' : ''}"></i>`).join('')}</span></div>`});
+});
+
+scenes.push({cls: 'k overview', dur: 5600, title: '功能總覽', html: `
+  <div class="grid"></div>
+  <h2 class="a" style="--d:.1s"><em>16</em> 個功能，全部在這裡</h2>
+  <div class="tiles">${FEATURES.map((f, k) => `<div class="tile" style="--i:${k}"><b>${f.i}</b><div>${esc(f.t)}<small>${pad(k + 1)} ・ ${esc(f.cat)}</small></div></div>`).join('')}</div>`});
+
+scenes.push({cls: 'y outro', dur: 6000, title: '片尾', html: `
+  <div class="grid"></div>
+  <div class="center">
+    <h2 class="a mask" style="--d:.2s">咱做伙來學台語！</h2>
+    <div class="url a" style="--d:.8s">sites.google.com/ms.mingdao.edu.tw/tsiam</div>
+    <div class="next bounce">↓ 往下看三支網站紹介影片</div>
+  </div>`});
+
+const box = document.getElementById('scenes');
+box.innerHTML = scenes.map((s, k) => `<div class="scene ${s.cls}" data-k="${k}">${s.html}</div>`).join('');
+const els = [...box.children];
+const tx = document.getElementById('tx');
+tx.innerHTML = Array.from({length: 8}, (_, k) => `<i style="--i:${k}"></i>`).join('');
+
+// 進度條章節標記
+const total = scenes.reduce((a, s) => a + s.dur, 0);
+const starts = scenes.map((_, k) => scenes.slice(0, k).reduce((a, s) => a + s.dur, 0));
+const track = document.getElementById('track');
+starts.slice(1).forEach(t => {
+  const m = document.createElement('div'); m.className = 'mark'; m.style.left = (t / total * 100) + '%'; track.appendChild(m);
+});
+
+// ── 播放控制 ──
+const stage = document.getElementById('stage'), fill = document.getElementById('fill'),
+      label = document.getElementById('label'), playBtn = document.getElementById('play');
+let cur = -1, elapsed = 0, playing = false, last = 0, txTimer = 0;
+
+function show(k, withTx) {
+  k = Math.max(0, Math.min(scenes.length - 1, k));
+  const swap = () => {
+    els.forEach(e => e.classList.remove('active'));
+    void els[k].offsetWidth;                       // 重新觸發進場動畫
+    els[k].classList.add('active');
+  };
+  cur = k; elapsed = 0;
+  clearTimeout(txTimer);
+  if (withTx) {
+    tx.className = 'tx ' + TX[k % TX.length];
+    void tx.offsetWidth;
+    tx.classList.add('run');
+    txTimer = setTimeout(swap, 480);
+  } else { tx.className = 'tx'; swap(); }
+  label.textContent = scenes[k].title;
+  render();
+}
+function render() {
+  const t = starts[cur] + Math.min(elapsed, scenes[cur].dur);
+  fill.style.width = (t / total * 100) + '%';
+  track.setAttribute('aria-valuenow', Math.round(t / total * 100));
+}
+function setPlaying(p) {
+  playing = p;
+  stage.classList.toggle('playing', p);
+  playBtn.textContent = p ? '❚❚ 暫停' : '▶ 播放';
+  playBtn.setAttribute('aria-label', p ? '暫停' : '播放');
+  box.getAnimations({subtree: true}).forEach(a => p ? a.play() : a.pause());   // 只暫停場景，轉場遮罩一律跑完
+  if (p) { if (cur === scenes.length - 1 && elapsed >= scenes[cur].dur) show(0, true); last = performance.now(); }
+}
+function tick(now) {
+  if (playing) {
+    elapsed += now - last;
+    if (elapsed >= scenes[cur].dur) {
+      if (cur < scenes.length - 1) show(cur + 1, true);
+      else { elapsed = scenes[cur].dur; setPlaying(false); }
+    }
+    render();
+  }
+  last = now;
+  requestAnimationFrame(tick);
+}
+
+playBtn.onclick = () => setPlaying(!playing);
+stage.onclick = () => setPlaying(!playing);
+document.getElementById('prev').onclick = () => show(cur - 1, true);
+document.getElementById('next').onclick = () => show(cur + 1, true);
+document.getElementById('replay').onclick = () => { show(0, true); setPlaying(true); };
+track.onclick = e => {
+  const r = track.getBoundingClientRect(), t = (e.clientX - r.left) / r.width * total;
+  let k = starts.findIndex((s, j) => t >= s && t < s + scenes[j].dur);
+  show(k < 0 ? scenes.length - 1 : k, true);
+};
+stage.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); setPlaying(!playing); }
+  else if (e.key === 'ArrowRight') show(cur + 1, true);
+  else if (e.key === 'ArrowLeft') show(cur - 1, true);
+});
+
+// ── YouTube 影片：點縮圖才載入播放器並自動播放 ──
+// 直接用檔案開啟（file://）時 YouTube 會擋下嵌入（錯誤 153），改在新分頁開啟
+document.querySelectorAll('.yt').forEach(b => b.addEventListener('click', () => {
+  const id = b.dataset.id;
+  if (!/^https?:$/.test(location.protocol)) { window.open(`https://www.youtube.com/watch?v=${id}`, '_blank', 'noopener'); return; }
+  setPlaying(false);
+  const f = document.createElement('iframe');
+  f.src = `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`;
+  f.title = b.getAttribute('aria-label').replace('播放：', '');
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  b.replaceWith(f);
+}));
+
+show(0, false);
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
