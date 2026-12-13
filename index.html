@@ -180,6 +180,9 @@
   section{max-width:1280px;margin:0 auto;padding:56px 16px 48px}
   section h2{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:12px}
   section h2::before{content:"";width:10px;height:1.1em;background:var(--yellow);border-radius:3px}
+  section .more{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
+  section .more a{text-decoration:none;font-weight:700;padding:8px 16px;border-radius:999px;border:2px solid var(--yellow);color:var(--yellow);white-space:nowrap}
+  section .more a:hover,section .more a:focus-visible{background:var(--yellow);color:var(--black);outline:none}
   section .lead{color:var(--muted);margin:0 0 22px}
   .videos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
   .video{background:var(--gray);border-radius:12px;overflow:hidden}
@@ -245,6 +248,7 @@
     <div class="video"><div class="frame"><button class="yt" data-id="ik7exlQQUvc" aria-label="播放：宗龍的台語課（台語紹介）"><img src="https://i.ytimg.com/vi/ik7exlQQUvc/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay"></span></button></div><h3><span>台語</span>宗龍的台語課（台語紹介）</h3></div>
     <div class="video"><div class="frame"><button class="yt" data-id="8m94O-hLhPw" aria-label="播放：宗龍的台語課（師生升級之路）"><img src="https://i.ytimg.com/vi/8m94O-hLhPw/hqdefault.jpg" alt="" loading="lazy"><span class="ytplay"></span></button></div><h3><span>師生</span>宗龍的台語課（師生升級之路）</h3></div>
   </div>
+  <p class="more"><a href="https://cyril-mingdao.github.io/taigi-class-games/manual/" target="_blank" rel="noopener">📘 教師手冊</a><a href="https://cyril-mingdao.github.io/taigi-screen-pen/" target="_blank" rel="noopener">🖊️ 擴充套件：台語螢幕畫筆</a></p>
 </section>
 
 
@@ -254,7 +258,7 @@ const S = p => /^https?:/.test(p) ? p : SITE + encodeURI(p);
 const V4 = ['真平 國中1～4冊', '康軒 國中1～4冊', '全華 國中1～4冊', '育達 高中全1冊', '育達創世紀 高中全1冊', '育達長鴻 國中1～4冊'];
 
 const FEATURES = [
-  {i: '🗣️', t: '華台語翻譯語音', cat: '翻譯', u: '翻譯系統', d: '輸入華語，馬上轉成台語漢字與台語羅馬字，還能直接聽台語發音。', c: ['台語翻譯系統（自製）', '意傳媠聲']},
+  {i: '🗣️', t: '華台語翻譯系統', cat: '翻譯', u: '翻譯系統', d: '輸入華語，馬上轉成台語漢字與台語羅馬字，還能直接聽台語發音。', c: ['台語翻譯系統（自製）', '意傳媠聲']},
   {i: '💡', t: '形音義配對', cat: '課文練習', u: '形音義', d: '字形、讀音、意思三條線連起來，課文生詞一次記牢。', c: [...V4, '📱 手機版']},
   {i: '🎮', t: '咱來餾生份字', cat: '課文練習', u: '生份字', d: '課文生字反覆「餾」，遊戲式練習，愈練愈熟。', c: V4},
   {i: '🧩', t: '選詞塌空', cat: '課文練習', u: '選詞塌空', d: '句子空一格，選出正確的台語詞補上，練語感也練用字。', c: V4},
@@ -262,11 +266,11 @@ const FEATURES = [
   {i: '🧠', t: '心智圖配對', cat: '課文練習', u: '心智圖', d: '把課文重點拖進心智圖，一張圖看懂整課架構。', c: V4},
   {i: '📑', t: '學思達講義', cat: '課文練習', u: '學思達講義', d: '每課一份講義：生份字、羅馬字、例句與造句任務，網頁直接下載 PDF。', c: V4, s: '17 冊'},
   {i: '🖊️', t: '自學點讀筆', cat: '自學', u: '點讀筆', d: '點一句、聽一句，逐詞臺羅標音，還能跟讀錄音評分。', c: V4, s: '82 課'},
-  {i: '🔤', t: '羅馬字發音練習', cat: '自學', u: '發音練習', d: '從聲母、韻母到聲調，台語羅馬字一步一步拼起來。', c: ['台語羅馬字拼音系統', '拼字組合練習', '拆解羅馬字']},
+  {i: '🔤', t: '羅馬字發音練習', cat: '自學', u: '發音練習', d: '從聲母、韻母到聲調，台語羅馬字一步一步拼起來。', c: ['台語羅馬字拼音系統', '拼字組合練習', '拆解羅馬字', '聽外語拼台羅（華・日・韓・越）']},
   {i: '🚀', t: '進階練習', cat: '自學', u: '進階練習', d: '口說、閱讀、拼寫分項加強，認證準備一次到位。', c: ['口說・俗諺語', '口說・教育部新增詞條', '閱讀・認證 B 卷', '拼寫・C1 詞庫', '台語輸入法下載']},
   {i: '🧰', t: '課程工具', cat: '課堂經營', u: '課程工具', d: '分組、計分、抽籤一應俱全，讓課堂像一場比賽。', c: ['⚾ 大聯盟選秀', '👥 分組機制', '🐚 海螺計分', '🎰 樂透抽獎', '👔 職位抽籤', '🔄 超級循環賽']},
-  {i: '📝', t: '互動答題工具', cat: '課堂經營', u: '答題工具', d: '全班手機舉牌、搶答，答題結果即時投影出來。', c: ['📝 選擇題', '🔢 排序題', '🔤 拼音題', '🔔 線頂答題']},
-  {i: '🎯', t: '主題互動教學', cat: '主題學習', u: '主題教學', d: '菜蔬、動物、節氣、外來詞……主題分易、中、難三級挑戰。', c: ['🟢 易・菜蔬 美食 十二生相', '🟡 中・動物 運動 情緒象限 聽外語拼台羅', '🔴 難・器官 俗唸 廚子 二十四節氣'], s: '29 個主題'},
+  {i: '📝', t: '互動答題工具', cat: '課堂經營', u: '答題工具', d: '全班手機舉牌、搶答、互動牆留言，答題結果即時投影出來。', c: ['📝 選擇題', '🔢 排序題', '🔤 拼音題', '💬 互動牆', '🔔 線頂答題']},
+  {i: '🎯', t: '主題互動教學', cat: '主題學習', u: '主題教學', d: '菜蔬、人體、節氣、語法……依「學什麼」分五類，★ 到 ★★★★★ 五級星由淺入深。', c: ['🖼️ 生活語詞', '🗣️ 語音規則', '🏮 文化與生活智慧', '📚 詞彙與語法', '💗 情意與素養'], s: '29 個主題'},
   {i: '⚙️', t: 'API 進階工具', cat: 'AI 工具', u: 'api進階工具', d: '結合 AI：翻譯、整理大綱、解讀台語名字、生成劇本。', c: ['🌏 智能翻譯機', '🧠 心智圖大綱生成', '💡 伊的台語號做啥', '🔮 台語劇本生成']},
   {i: '🖥️', t: '教學電子白枋', cat: '課堂經營', u: 'https://cyril-mingdao.github.io/taigi-whiteboard/', d: '師生共用的線上白板，全班同步書寫、即時互動。', c: ['全班即時共編', '課堂投影展示']},
   {i: '✅', t: '線頂測驗', cat: '評量', u: 'https://cyril-mingdao.github.io/taigi-quiz/', d: '練習之後線上驗收，成績自動回收給老師檢核。', c: ['形音義', '生份字', '選詞塌空', '咱來鬥句', '心智圖配對', '口說補測驗']}
